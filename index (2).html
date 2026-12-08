@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For Risheil 💜 A Little Garden</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1450">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#2a1450; --deep:#4a2a86; --violet:#8b5cf6; --lav:#c4b5fd; --lilac:#ede9fe;
+  --pink:#f9a8d4; --white:#fffaff; --glow:0 0 22px rgba(196,181,253,.9),0 0 50px rgba(139,92,246,.5);
+  --script:"Pinyon Script","Snell Roundhand",cursive; --body:"Quicksand",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--body);color:var(--white);min-height:100dvh;
+  background:radial-gradient(ellipse at 20% 0,#6d3fc7 0,transparent 55%),
+             radial-gradient(ellipse at 90% 30%,#b25fb8 0,transparent 45%),
+             radial-gradient(ellipse at 50% 110%,#7c5cdb 0,transparent 60%),var(--night);
+  background-attachment:fixed;overflow-x:hidden;
+  display:grid;place-items:center;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));
+}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.float{position:absolute;bottom:-40px;opacity:0;animation:up linear infinite}
+@keyframes up{0%{transform:translateY(0) rotate(-10deg);opacity:0}12%{opacity:.7}100%{transform:translateY(-118vh) translateX(30px) rotate(12deg);opacity:0}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.5)}}
+
+main{position:relative;z-index:2;width:min(100%,520px)}
+.panel{
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.28);border-radius:32px;padding:30px 22px 26px;text-align:center;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 30px 60px -20px rgba(10,0,40,.7),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.screen[hidden]{display:none}
+.screen{animation:enter .7s cubic-bezier(.2,.9,.3,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+h1,h2{font-family:var(--script);font-weight:400;line-height:1.05;text-shadow:0 0 24px rgba(196,181,253,.8)}
+h1{font-size:clamp(3.2rem,16vw,4.6rem)}
+h2{font-size:clamp(2.2rem,10vw,3rem);margin-bottom:8px}
+p{line-height:1.6}
+.sub{color:var(--lilac);margin:10px auto 22px;max-width:36ch;font-weight:600}
+
+/* buttons */
+.btn{
+  font:700 1.05rem var(--body);color:#fff;border:0;border-radius:999px;cursor:pointer;padding:15px 30px;min-height:52px;
+  background:linear-gradient(135deg,#a78bfa,#ec7fc0);box-shadow:var(--glow);
+  transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.ghost{background:rgba(255,255,255,.12);box-shadow:none;border:1px solid rgba(255,255,255,.35)}
+.link{background:none;border:0;color:var(--lilac);font:600 .9rem var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:12px;min-height:44px;margin-top:6px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* progress */
+.dots{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25);transition:.4s}
+.dots i.on{background:var(--pink);box-shadow:0 0 14px var(--pink)}
+.dots i.now{background:#fff;transform:scale(1.3)}
+
+/* hero flowers */
+.hero{position:relative;height:150px;margin:0 auto 6px;width:230px}
+.hero svg{position:absolute}
+.fl{animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{50%{transform:rotate(5deg)}}
+.bloom{animation:bloom 1.6s cubic-bezier(.2,1.5,.4,1) both,spin 40s linear 1.6s infinite}
+@keyframes bloom{from{transform:scale(0) rotate(-120deg)}to{transform:scale(1) rotate(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* game 1 garden */
+.field{position:relative;height:250px;border-radius:24px;margin:14px 0;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(139,92,246,.35))}
+.bud{position:absolute;width:62px;height:62px;border:0;background:none;padding:0;cursor:pointer;translate:-50% -50%;-webkit-tap-highlight-color:transparent}
+.bud svg{width:100%;height:100%;transition:transform .6s cubic-bezier(.2,1.6,.4,1),filter .4s;transform:scale(.45);filter:grayscale(.7) brightness(.8);animation:pulse 2s ease-in-out infinite}
+.bud.open svg{transform:scale(1.15) rotate(30deg);filter:drop-shadow(0 0 12px #f9a8d4);animation:none}
+@keyframes pulse{50%{transform:scale(.55)}}
+.count{font-weight:700;color:var(--pink);letter-spacing:.02em}
+
+/* game 2 memory */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.card{aspect-ratio:1;perspective:600px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;display:block}
+.card.flip .in,.card.done .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card .f{background:linear-gradient(135deg,#7c5cdb,#c084d8);font-size:1.6rem;border:1px solid rgba(255,255,255,.4)}
+.card .b{background:var(--lilac);transform:rotateY(180deg);font-size:2rem}
+.card.done .b{box-shadow:0 0 20px var(--pink)}
+
+/* game 3 lantern */
+.lantern{position:relative;width:150px;height:190px;margin:12px auto;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lantern .body{position:absolute;inset:20px 10px 10px;border-radius:40px 40px 50px 50px;border:3px solid rgba(255,255,255,.7);overflow:hidden;background:rgba(255,255,255,.08)}
+.lantern .fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,#fbcfe8,#c4b5fd);transition:height .4s;box-shadow:0 0 40px #f9a8d4}
+.lantern .cap{position:absolute;left:30px;right:30px;top:6px;height:18px;border-radius:10px;background:#c4b5fd}
+.lantern.lit{animation:hover 3s ease-in-out infinite;filter:drop-shadow(0 0 30px #f9a8d4)}
+@keyframes hover{50%{transform:translateY(-10px)}}
+
+/* letter */
+.paper{background:#fffaff;color:#3b1f66;border-radius:22px;padding:28px 22px;text-align:left;box-shadow:0 0 40px rgba(196,181,253,.7);position:relative}
+.paper::before{content:"";position:absolute;inset:8px;border:1px dashed #d6c7ff;border-radius:16px;pointer-events:none}
+.paper .to{font-family:var(--script);font-size:2.3rem;color:var(--deep);text-shadow:none;margin-bottom:6px}
+.paper p{margin:10px 0;font-weight:600;font-size:1.02rem;opacity:0;animation:enter .9s ease forwards}
+.paper .sign{font-family:var(--script);font-size:2rem;color:var(--violet);text-align:right}
+.env{font-size:4.4rem;display:block;animation:hover 3s ease-in-out infinite;filter:drop-shadow(0 0 18px #c4b5fd)}
+
+/* answer */
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%}
+.opt span{display:block;padding:15px;border-radius:18px;font-weight:700;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);transition:.25s}
+.opt input:checked+span{background:linear-gradient(135deg,#a78bfa,#ec7fc0);border-color:#fff;box-shadow:var(--glow);transform:scale(1.03)}
+.opt input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+textarea{width:100%;min-height:90px;border-radius:18px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:600 1rem var(--body);padding:13px 15px;resize:vertical}
+textarea::placeholder{color:rgba(255,255,255,.6)}
+.status{margin-top:14px;padding:12px;border-radius:14px;font-weight:700;font-size:.95rem}
+.status[hidden]{display:none}
+.status.ok{background:rgba(190,255,215,.2)}.status.err{background:rgba(255,200,150,.22)}
+.label{display:block;text-align:left;font-weight:700;margin:14px 0 6px}
+
+.spark{position:fixed;pointer-events:none;z-index:99;font-size:18px;animation:sp 900ms ease-out forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.float{display:none}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main>
+ <div class="panel">
+  <div class="dots" id="dots" aria-label="Progress" hidden><i></i><i></i><i></i></div>
+
+  <!-- WELCOME -->
+  <section class="screen" id="welcome">
+    <div class="hero" id="hero" aria-hidden="true"></div>
+    <h1>Hi, Risheil! 💜</h1>
+    <p class="sub">I grew a little garden just for you. Bloom three tiny wonders to unlock a secret waiting inside.</p>
+    <button class="btn" id="start" type="button">Step into the garden ✨</button><br>
+    <button class="link" id="skip" type="button">Skip the game, take me to the surprise</button>
+  </section>
+
+  <!-- GAME 1 -->
+  <section class="screen" id="g1" hidden>
+    <h2>Wake the Garden</h2>
+    <p class="sub">Tap each sleepy bud and watch it bloom.</p>
+    <div class="field" id="field"></div>
+    <p class="count" id="c1" aria-live="polite">0 / 6 bloomed</p>
+  </section>
+
+  <!-- GAME 2 -->
+  <section class="screen" id="g2" hidden>
+    <h2>Find the Pairs</h2>
+    <p class="sub">Flip the cards and match every magical pair.</p>
+    <div class="grid" id="grid"></div>
+    <p class="count" id="c2" aria-live="polite">0 / 4 pairs</p>
+  </section>
+
+  <!-- GAME 3 -->
+  <section class="screen" id="g3" hidden>
+    <h2>Light the Wish Lantern</h2>
+    <p class="sub">Tap the lantern to fill it with light.</p>
+    <button class="lantern" id="lantern" type="button" aria-label="Lantern. Tap to fill it with light.">
+      <span class="cap"></span><span class="body"><span class="fill" id="fill"></span></span>
+    </button>
+    <p class="count" id="c3" aria-live="polite">0 / 8 glows</p>
+  </section>
+
+  <!-- UNLOCK -->
+  <section class="screen" id="unlock" hidden>
+    <span class="env" aria-hidden="true">💌</span>
+    <h2>The garden unlocked a secret</h2>
+    <p class="sub">A letter has been waiting for you, Risheil.</p>
+    <button class="btn" id="openLetter" type="button">Open the letter 💜</button>
+  </section>
+
+  <!-- LETTER -->
+  <section class="screen" id="letter" hidden>
+    <div class="paper" id="paper"></div>
+    <br><button class="btn" id="toAsk" type="button">Continue 💜</button>
+  </section>
+
+  <!-- QUESTION -->
+  <section class="screen" id="ask" hidden>
+    <h2 id="askTitle" tabindex="-1">Would you like to go on a date with me sometime?</h2>
+    <p class="sub">Any honest answer is a good answer.</p>
+    <form id="form" novalidate>
+      <fieldset style="border:0;padding:0">
+        <legend class="sr" style="position:absolute;left:-9999px">Your answer</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="answer" value="Yes 💜"><span>Yes 💜</span></label>
+          <label class="opt"><input type="radio" name="answer" value="Maybe 😊"><span>Maybe 😊</span></label>
+          <label class="opt"><input type="radio" name="answer" value="No, thank you"><span>No, thank you</span></label>
+        </div>
+      </fieldset>
+      <label class="label" for="msg">Want to add a message? (optional)</label>
+      <textarea id="msg" name="message" placeholder="Anything you'd like to say..."></textarea>
+      <br><br><button class="btn" id="send" type="submit">Send my answer</button>
+      <p class="status" id="status" role="status" hidden></p>
+    </form>
+  </section>
+
+  <!-- THANKS -->
+  <section class="screen" id="done" hidden>
+    <span class="env" aria-hidden="true">🪻</span>
+    <h2 id="doneTitle" tabindex="-1">Thank you</h2>
+    <p class="sub" id="doneText"></p>
+  </section>
+ </div>
+</main>
+
+<script>
+/* ========= EASY-EDIT SETTINGS ========= */
+const ENDPOINT = "https://formspree.io/f/mkjbglnn";
+const SENDER = "Your name";            // <- put your name here (signs the letter)
+const LETTER = [                        // <- edit freely, one string per paragraph
+  "I made this little garden because some feelings feel too big for a plain message.",
+  "Something about you makes ordinary days feel softer, like lavender swaying in a warm breeze. I'd love to get to know you even more.",
+  "So here is my honest, gentle question. Whatever your answer is, I'll respect it, and I'll be grateful you told me the truth."
+];
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const flower = (c1="#f5d0fe", c2="#a78bfa", core="#fde68a", id=Math.random().toString(36).slice(2,7)) => {
+  let p = "";
+  for (let i = 0; i < 8; i++) p += `<ellipse cx="50" cy="26" rx="11" ry="22" fill="url(#g${id})" transform="rotate(${i*45} 50 50)" opacity=".95"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="g${id}" cx="50%" cy="20%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>${p}<circle cx="50" cy="50" r="9" fill="${core}"/></svg>`;
+};
+
+/* ---------- ambient sky ---------- */
+(() => {
+  const sky = $("sky"), pool = ["💜","🩷","✨","💫","🪻"];
+  for (let i = 0; i < 36; i++){ const s = document.createElement("i"); s.className = "star";
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*3}s`; sky.appendChild(s); }
+  const n = innerWidth < 600 ? 12 : 22;
+  for (let i = 0; i < n; i++){ const h = document.createElement("span"); h.className = "float"; h.textContent = pool[i % pool.length];
+    h.style.cssText = `left:${Math.random()*100}%;font-size:${14+Math.random()*22}px;animation-duration:${10+Math.random()*10}s;animation-delay:${-Math.random()*18}s`; sky.appendChild(h); }
+})();
+
+/* sparkle trail on every tap */
+addEventListener("pointerdown", e => {
+  if (reduce) return;
+  for (let i = 0; i < 6; i++){
+    const s = document.createElement("span"); s.className = "spark"; s.textContent = ["✨","💜","🌸"][i%3];
+    s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
+    const a = Math.random()*6.28, d = 30 + Math.random()*40;
+    s.style.setProperty("--x", Math.cos(a)*d + "px"); s.style.setProperty("--y", Math.sin(a)*d + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 950);
+  }
+});
+
+/* ---------- navigation ---------- */
+const order = ["welcome","g1","g2","g3","unlock","letter","ask","done"];
+function go(id, focus){
+  order.forEach(s => $(s).hidden = s !== id);
+  const step = ["g1","g2","g3"].indexOf(id);
+  $("dots").hidden = step < 0;
+  [...$("dots").children].forEach((d,i) => { d.className = i < step ? "on" : i === step ? "now" : ""; });
+  scrollTo({top:0});
+  if (focus) $(focus).focus({preventScroll:true});
+}
+
+/* welcome flowers */
+$("hero").innerHTML =
+  `<div class="fl" style="position:absolute;left:0;bottom:0;width:80px;animation-delay:-1s">${flower("#fbcfe8","#c084fc")}</div>` +
+  `<div class="bloom" style="position:absolute;left:55px;top:0;width:120px;height:120px">${flower("#f5d0fe","#8b5cf6")}</div>` +
+  `<div class="fl" style="position:absolute;right:0;bottom:0;width:80px;animation-delay:-2.5s">${flower("#e9d5ff","#ec7fc0")}</div>`;
+$("start").onclick = () => go("g1");
+$("skip").onclick = () => go("unlock");
+
+/* ---------- Game 1: wake the buds ---------- */
+let bloomed = 0;
+[[18,28],[50,20],[82,30],[28,68],[62,62],[84,78]].forEach(([x,y],i) => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "bud";
+  b.setAttribute("aria-label", "Sleepy flower bud " + (i+1));
+  b.style.cssText = `left:${x}%;top:${y}%;animation-delay:${i*.2}s`;
+  b.innerHTML = flower(["#f5d0fe","#fbcfe8","#e9d5ff"][i%3], ["#8b5cf6","#ec7fc0","#a78bfa"][i%3]);
+  b.onclick = () => {
+    if (b.classList.contains("open")) return;
+    b.classList.add("open"); bloomed++;
+    $("c1").textContent = bloomed + " / 6 bloomed";
+    if (bloomed === 6) setTimeout(() => go("g2"), 1100);
+  };
+  $("field").appendChild(b);
+});
+
+/* ---------- Game 2: memory ---------- */
+(() => {
+  const faces = ["🦋","🌙","💜","🔮"], deck = [...faces, ...faces].sort(() => Math.random() - .5);
+  let open = [], pairs = 0, lock = false;
+  deck.forEach(face => {
+    const c = document.createElement("button"); c.type = "button"; c.className = "card";
+    c.setAttribute("aria-label", "Hidden card");
+    c.innerHTML = `<span class="in"><span class="f">🪻</span><span class="b">${face}</span></span>`;
+    c.onclick = () => {
+      if (lock || c.classList.contains("flip") || c.classList.contains("done")) return;
+      c.classList.add("flip"); c.setAttribute("aria-label", "Card " + face); open.push([c, face]);
+      if (open.length < 2) return;
+      lock = true;
+      const [[a, fa], [b, fb]] = open; open = [];
+      setTimeout(() => {
+        if (fa === fb){ a.className = b.className = "card done"; pairs++; $("c2").textContent = pairs + " / 4 pairs";
+          if (pairs === 4) setTimeout(() => go("g3"), 900); }
+        else { a.classList.remove("flip"); b.classList.remove("flip"); a.setAttribute("aria-label","Hidden card"); b.setAttribute("aria-label","Hidden card"); }
+        lock = false;
+      }, 750);
+    };
+    $("grid").appendChild(c);
+  });
+})();
+
+/* ---------- Game 3: lantern ---------- */
+let glow = 0;
+$("lantern").onclick = () => {
+  if (glow >= 8) return;
+  glow++; $("fill").style.height = (glow/8*100) + "%"; $("c3").textContent = glow + " / 8 glows";
+  if (glow === 8){ $("lantern").classList.add("lit"); setTimeout(() => go("unlock"), 1400); }
+};
+
+/* ---------- Letter ---------- */
+$("openLetter").onclick = () => {
+  const esc = t => t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  $("paper").innerHTML = `<div class="to">Dear Risheil,</div>` +
+    LETTER.map((t,i) => `<p style="animation-delay:${.6+i*1.1}s">${esc(t)}</p>`).join("") +
+    `<p class="sign" style="animation-delay:${.6+LETTER.length*1.1}s">With care,<br>${esc(SENDER)} 💜</p>`;
+  go("letter");
+};
+$("toAsk").onclick = () => go("ask","askTitle");
+
+/* ---------- Answer + Formspree (honest status) ---------- */
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const st = $("status"), btn = $("send"), answer = new FormData(e.target).get("answer");
+  st.hidden = false;
+  if (!answer){ st.className = "status err"; st.textContent = "Choose an answer first, then send."; return; }
+  btn.disabled = true; btn.textContent = "Sending..."; st.className = "status"; st.textContent = "Sending...";
+  try{
+    const res = await fetch(ENDPOINT, {
+      method:"POST", headers:{ "Accept":"application/json", "Content-Type":"application/json" },
+      body: JSON.stringify({ answer, message: $("msg").value.trim() || "(no message)" })
+    });
+    if (!res.ok) throw new Error(res.status);
+    const replies = {
+      "Yes 💜": "Your answer made it to me. I'm smiling. Thank you for trusting me with it.",
+      "Maybe 😊": "Your answer made it to me. Take all the time you need, there's no rush at all.",
+      "No, thank you": "Your answer made it to me. Thank you for being honest. I truly appreciate it, and I wish you only good things."
+    };
+    $("doneText").textContent = replies[answer];
+    go("done","doneTitle");
+  }catch(err){
+    st.className = "status err"; st.textContent = "That didn't go through, so nothing was sent. Please check your connection and try again.";
+    btn.disabled = false; btn.textContent = "Send my answer";
+  }
+});
+</script>
+</body>
+</html>
